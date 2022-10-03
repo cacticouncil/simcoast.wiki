@@ -1,0 +1,51 @@
+# Gameplay and Features
+## Tick Rate
+Just like in other video games, SimCoast uses a tick rate system to coordinate the timing of game state and graphics updating. If we didn’t implement this, the game would become throttled by redundant calls to update game state/graphics on every iteration of start_map.gd’s process() function (the main game loop).
+The tick delay is set as a constant within Global.gd. As of writing this documentation, this rate is set to one tick every 0.05 seconds, or roughly 20 ticks-per-second. After every iteration of the process() function, the current tick delay is decremented by delta (the time elapsed since the previous iteration). Once this value becomes zero, which corresponds to 0.05 seconds, the game’s state and graphics are updated.
+
+## Time-Lapsing
+While the game is running, players can pause the game freezing time and all active updates during the game. Players can also speed up the game to pass time and increase the rate at which active updates to the game are done.
+
+## Economy AI
+Located in res://AI/economy. Consists of two scenes (economy.tscn and economy_ai.tscn) and the corresponding scripts used by them. A behavior tree is used as the framework for this AI. Because Godot does not offer native support for behavior trees, a third-party library is used to implement the behavior tree through Godot’s AssetLib. The GitHub page for this library can be found [here](https://github.com/kagenash1/godot-behavior-tree).
+The Economy AI focuses on calculating the value of the desirability member variable of a zoned Tile. This value ranges between 0 and 1 and can be thought of how desirable a zoned tile is, given the location of the tile and the state of the game. This member variable is then used in updatePopulation.gd to control the rate of building construction and population migration into the city. Low desirability values have a low probability of having buildings being constructed and people moving in while high desirability values have the opposite effect.
+economy.tscn is the driving scene of the AI. It has the behavior tree as a child node with which it feeds in a queue of zoned tiles to update their desirability values. Thus, the only job this scene object has is to instantiate the AI and to continuously feed the AI queues of zoned tiles by using the Blackboard node.
+economy_ai.tscn is the behavior tree itself. It checks if the blackboard’s queue is empty before iterating through different sequences that each calculates a value or determines a boolean. The action leaf nodes are grouped together by theme, indicated by the sequence name. All values/booleans that are calculated in each leaf node are stored within the Tile object itself. The following lists the purpose of each leaf node:
+* Presence of Water: Checks if the zoned tile is near an ocean tile. Ocean tiles that are touching the tile of focus in one of the four cardinal directions is considered a ‘close’ water tile. Ocean tiles that are not directly touching the tile of focus but are still within the circular radius of said tile are considered ‘far’ water tiles. A zoned tile can have a ‘close’ water tile, a ‘far’ water tile, or both. This is indicated in Tile.gd as two boolean variables with which Presence of Water manipulates.
+* Tile Base Type: Checks what type of Tile base the zone was built upon. A zoned tile can either be built on dirt, rock, or sand. These three types correspond to three boolean variables within Tile.gd with which Tile base Type manipulates.
+* Zone Connections: Checks how many of each zone type is near the tile of interest, up to a cap of 3 per zone type. This leaf node checks using a circular radius on the tile of interest and counts how many residential, commercial, and industrial (powerplant) zones neighbor said tile. The number of each neighboring zone type is stored in Tile.gd.
+* Number of Zones: Checks how many zones and people inhabit the game map, up to a cap of 30 and 100, respectively. These values are stored in Tile.gd.
+* Tile Damage: Checks how damaged the tile of interest is, which can be caused by events such as flooding. Low tile ‘health’ values correspond to high values for tile damage in the economy AI. This value is stored in Tile.gd.
+* Succeeder: A filler leaf node. At the time of writing this documentation, only one functional leaf node was added to the Land Use sequence. The behavior tree library throws an exception if a sequence node has less than 2 child nodes.
+* City Wealth: Checks to see how wealthy the city is based on the income value. Negative values are marked using a boolean while positive values return increasingly large values. Both of these variables are stored in Tile.gd.
+* Taxation Rate: Determines the taxation rate of the city. Whether the city has a high taxation rate or a low taxation rate is stored as a boolean variable in Tile.gd.
+The final leaf node,  Validator, uses these stored Tile.gd variables to calculate a final Tile desirability value based on an equation. The coefficients of this equation are stored in Tile.gd. Because desirability can only be between 0 and 100, a check is done to determine if the calculated value is within bounds. Because of edge cases, the lower limit is 0.01 while the upper limit is 0.99.
+The use of an equation to determine Tile desirability originated as a result of a bug early in the AI’s development. Originally each leaf node would increment/decrement the desirability value individually. Validator.gd, hence the name, originally only checked if this new value was within bounds. However, because the AI has no knowledge of previously incrementing/decrementing desirability based on the last game state, desirability would quickly reach the cap. Thus, to solve this bug, an equation is used in order to mark the checking of state using variables.
+At the time of writing this document, the constant values and calculated desirability values are arbitrary. Further research is needed in order to produce desirability values that match real-world land values.
+
+## Zoning
+Tiles can be zoned/marked with a certain type of zone, which decide what buildings will be built on it.
+* Tiles can be zoned/marked with a certain type of zone, which decide what buildings will be built on it.
+    * Light Residential: Up to 4 different single-family homes can be built in this zone.
+    * Heavy Residential: An apartment complex building can be built here.
+* Commercial: Commercial zones will have stores selling goods and gaining profit
+    * Light Commercial: Small shops/stores and restaurants will be built here
+    * Heavy Commercial: Department stores and malls containing a variety of stores providing entertainment and goods
+
+## Roads
+Roads are essential tiles that provide both residential and commercial zones with electricity from power plants. The transfer of power to zones only works if roads are adjacent tiles to the zoned tile.
+
+## Service Buildings
+Service buildings are tiles that provide an essential service to the city and its residents.
+* Power Plants: generate electricity, which can be transferred to residents by Road tiles.
+
+## Decorative Tiles
+Decorative tiles are cosmetic tiles that the player can use to provide more aesthetic to their city.
+* Parks
+* Beach rocks
+* Beach grass
+
+## Save and Load
+When players save the game, they will be prompted with a window that leads to a directory folder on the player’s local machine. Here the player can choose to click on a previous save file to overwrite the save data or create a new save file by typing in a name for the file. NOTE: All save files are JSON files as stored on the player’s device. Upon the player starting the game or in the middle of the game, the player has the option to load a save file to play on that save file. NOTE: If the player chooses a non-save file, then the game will prompt the user with a warning about loading a non-save file and will not load any random JSON file.
+Each save file stores the game’s data in a key-value format and this is required and checked for when loading the save file for proper game setup. 
+
