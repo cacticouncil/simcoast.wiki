@@ -25,7 +25,7 @@ Tiles represent each individual square on the SimCoast map. Tiles have a large n
 * _base_ - indicates the type of base of the tile (dirt, sand, ocean, rock)
 * _zone_ - indicates the zoning type on the tile (or lack thereof)
 * _inf_ - indicates what is on the tile (nothing, road, building, trees, etc…)
-* _cube_ - a Area2D node that represents the “physical” tile. See [Tile Cube](Tile-Cube) for more details
+* _cube_ - a Area2D node that represents the “physical” tile. See [Tile Cube](###Tile-Cube) for more details
 * _data_ - an array of 5 values that keep track of building/population status
     * _[0]_ - number of houses present on the tile
     * _[1]_ - maximum number of houses the tile can hold
@@ -64,8 +64,8 @@ Other values stored in `Global.gd` include the current _mapTool_ selected (see U
 ### Start_Map.gd
 Start_Map.gd is the heart of the main gameplay in SimCoast. Start_Map.gd handles several things:
 * Initializing the camera in initCamera()
-* Handling user input in _unhandled_input(event) (see [User Input](User-Input) section for details)
-* Updating the game state and graphics at a set tick rate (see [Updating Graphics](Updating-Graphics) and [Updating Game State](Updating-Game-State))
+* Handling user input in _unhandled_input(event) (see [User Input](###User-Input) section for details)
+* Updating the game state and graphics at a set tick rate (see [Updating Graphics](###Updating-Graphics) and [Updating Game State](###Updating-Game-State))
 
 #### User Input
 User input is handled in __unhandled_input(event)_ in `start_map.gd`. 
