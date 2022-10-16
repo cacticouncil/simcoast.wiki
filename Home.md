@@ -25,14 +25,16 @@ The Godot engine is very lightweight and portable, so setup for this project is 
     * [MacOS Version](https://godotengine.org/download/osx)
 2. Extract the downloaded zip file to your desired install location.
 3. Clone the SimCoast repository to your desired repository location, not necessarily the same as your Godot install location. 
-4. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
-5. On the Godot splash screen, click the 'Import' button.
-6. Browse to the `project.godot` file found in your now-local SimCoast repository clone.
-7. Import the project using the `project.godot` file.
-8. At this point, Godot _should_ automatically open the project in 'Edit' mode. This will automatically import all of the required assets. If that does not happen, return to the splash screen and open SimCoast in 'Edit' mode manually so the import still happens. The game will **not** run unless this initial import is completed.
-9. Close the 'Edit' mode with `ctrl-shift-q` or by navigating to `Project > Quit to Project List`.
-10. Open SimCoast in 'Run' mode to verify that all assets have been properly imported.
-11. If you see a screen that looks something like the below, then you are done!
+4. Install the most recent .NET SDK from [here](https://dotnet.microsoft.com/en-us/download)
+    * After completion, verify by running the command `dotnet --list-sdks`.
+5. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
+6. On the Godot splash screen, click the 'Import' button.
+7. Browse to the `project.godot` file found in your now-local SimCoast repository clone.
+8. Import the project using the `project.godot` file.
+9. At this point, Godot _should_ automatically open the project in 'Edit' mode. This will automatically import all of the required assets. If that does not happen, return to the splash screen and open SimCoast in 'Edit' mode manually so the import still happens. The game will **not** run unless this initial import is completed.
+10. Close the 'Edit' mode with `ctrl-shift-q` or by navigating to `Project > Quit to Project List`.
+11. Open SimCoast in 'Run' mode to verify that all assets have been properly imported.
+12. If you see a screen that looks something like the below, then you are done!
 ![image](https://user-images.githubusercontent.com/62034641/193499034-2a0af43a-c75d-4d52-aa3f-6d46a03c1444.png)
 
 ### Troubleshooting
