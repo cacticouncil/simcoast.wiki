@@ -25,7 +25,7 @@ The Godot engine is very lightweight and portable, so setup for this project is 
     * [MacOS Version](https://godotengine.org/download/osx)
 2. Extract the downloaded zip file to your desired install location.
 3. Clone the SimCoast repository to your desired repository location, not necessarily the same as your Godot install location. 
-4. Install the most recent .NET SDK from [here](https://dotnet.microsoft.com/en-us/download)
+4. Install the most recent .NET SDK from [here](https://dotnet.microsoft.com/en-us/download).
     * After completion, verify by running the command `dotnet --list-sdks`.
 5. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
 6. On the Godot splash screen, click the 'Import' button.
