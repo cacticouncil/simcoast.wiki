@@ -55,3 +55,14 @@ Decorative tiles are cosmetic tiles that the player can use to provide more aest
 When players save the game, they will be prompted with a window that leads to a directory folder on the player’s local machine. Here the player can choose to click on a previous save file to overwrite the save data or create a new save file by typing in a name for the file. NOTE: All save files are JSON files as stored on the player’s device. Upon the player starting the game or in the middle of the game, the player has the option to load a save file to play on that save file. NOTE: If the player chooses a non-save file, then the game will prompt the user with a warning about loading a non-save file and will not load any random JSON file.
 
 Each save file stores the game’s data in a key-value format and this is required and checked for when loading the save file for proper game setup. 
+
+# Happiness
+Happiness is an abstract value designed to gauge how happy the population of a given tile is during the game. Happiness calculations can be found in the singleton class `UpdateHappiness.gd`. Happiness depends on several factors currently, and may be expanded to more in the future. As it stands, Happiness is a value that ranges from 0 to 100, inclusive, and is clamped to these bounds should it exceed 100 or go below 0 for a given tile. Happiness depends on these four things: 
+* The number of water tiles surrounding a given tile (happiness currently goes up by 5 for each adjacent water tile, this can be adjusted using the `WATER_TILE_WEIGHT` constant in `UpdateValue.gd`.
+* The zones and buildings on the tiles surrounding a given tile. Some zones will add to happiness, while others detract from it. 
+* The current damage state of a given tile. The more severely damaged a given tile is, the lower the happiness of its population.
+* The tax rate. This number is the base tax rate for the game, multiplied by a weight that will give the taxation rate more or less importance in the happiness calculations depending on its value. 
+
+Happiness impacts a wide range of systems within SimCoast. So far, its most relevant application is its use in the calculation of move-in/out chances for the population of a given tile. 
+
+# Demand
