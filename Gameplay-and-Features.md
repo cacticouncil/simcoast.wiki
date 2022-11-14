@@ -1,13 +1,12 @@
-# Gameplay and Features
-## Tick Rate
+# Tick Rate
 Just like in other video games, SimCoast uses a tick rate system to coordinate the timing of game state and graphics updating. If we didn’t implement this, the game would become throttled by redundant calls to update game state/graphics on every iteration of `start_map.gd`’s process() function (the main game loop).
 
 The tick delay is set as a constant within `Global.gd`. As of writing this documentation, this rate is set to one tick every 0.05 seconds, or roughly 20 ticks-per-second. After every iteration of the _process()_ function, the current tick delay is decremented by _delta_ (the time elapsed since the previous iteration). Once this value becomes zero, which corresponds to 0.05 seconds, the game’s state and graphics are updated.
 
-## Time-Lapsing
+# Time-Lapsing
 While the game is running, players can pause the game freezing time and all active updates during the game. Players can also speed up the game to pass time and increase the rate at which active updates to the game are done.
 
-## Economy AI
+# Economy AI
 Located in `res://AI/economy`. Consists of two scenes (`economy.tscn` and `economy_ai.tscn`) and the corresponding scripts used by them. A behavior tree is used as the framework for this AI. Because Godot does not offer native support for behavior trees, a third-party library is used to implement the behavior tree through Godot’s AssetLib. The GitHub page for this library can be found [here](https://github.com/kagenash1/godot-behavior-tree).
 
 The Economy AI focuses on calculating the value of the _desirability_ member variable of a zoned Tile. This value ranges between 0 and 1 and can be thought of how desirable a zoned tile is, given the location of the tile and the state of the game. This member variable is then used in `updatePopulation.gd` to control the rate of building construction and population migration into the city. Low desirability values have a low probability of having buildings being constructed and people moving in while high desirability values have the opposite effect.
@@ -30,7 +29,7 @@ The use of an equation to determine Tile desirability originated as a result of 
 
 At the time of writing this document, the constant values and calculated desirability values are arbitrary. Further research is needed in order to produce desirability values that match real-world land values.
 
-## Zoning
+# Zoning
 Tiles can be zoned/marked with a certain type of zone, which decide what buildings will be built on it.
 * _Residential_: Residential zones provide housing for people.
     * _Light Residential_: Up to 4 different single-family homes can be built in this zone.
@@ -39,21 +38,20 @@ Tiles can be zoned/marked with a certain type of zone, which decide what buildin
     * _Light Commercial_: Small shops/stores and restaurants will be built here
     * _Heavy Commercial_: Department stores and malls containing a variety of stores providing entertainment and goods
 
-## Roads
+# Roads
 Roads are essential tiles that provide both residential and commercial zones with electricity from power plants. The transfer of power to zones only works if roads are adjacent tiles to the zoned tile.
 
-## Service Buildings
+# Service Buildings
 Service buildings are tiles that provide an essential service to the city and its residents.
 * _Power Plants_: generate electricity, which can be transferred to residents by Road tiles.
 
-## Decorative Tiles
+# Decorative Tiles
 Decorative tiles are cosmetic tiles that the player can use to provide more aesthetic to their city.
 * Parks
 * Beach rocks
 * Beach grass
 
-## Save and Load
+# Save and Load
 When players save the game, they will be prompted with a window that leads to a directory folder on the player’s local machine. Here the player can choose to click on a previous save file to overwrite the save data or create a new save file by typing in a name for the file. NOTE: All save files are JSON files as stored on the player’s device. Upon the player starting the game or in the middle of the game, the player has the option to load a save file to play on that save file. NOTE: If the player chooses a non-save file, then the game will prompt the user with a warning about loading a non-save file and will not load any random JSON file.
 
 Each save file stores the game’s data in a key-value format and this is required and checked for when loading the save file for proper game setup. 
-
