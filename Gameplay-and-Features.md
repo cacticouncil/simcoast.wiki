@@ -67,3 +67,9 @@ Happiness impacts a wide range of systems within SimCoast. So far, its most rele
 
 # Demand
 Demand is a value that represents the 'desire' for a given type of zoning. In SimCoast, we have two types of demand: Residential and Commercial.
+## Residential Demand
+Residential Demand represents the need for more housing in our city. If more citizens are leaving than moving into the city, the residential demand will be zero, since there is no need to build more housing. 
+
+Otherwise, demand scales with the total population. As the current population approaches the maximum population, demand increases. **NEED MORE DETAIL HERE**
+## Commercial Demand
+Commercial demand represents the need for more commercial space in our city. Specifically, for every 48 total population (3 full residential zones), there will be one additional commercial zone demanded. It currently doesn't matter whether that zone is LIGHT_COMMERCIAL or HEAVY_COMMERCIAL, but this may be revised in the future.
