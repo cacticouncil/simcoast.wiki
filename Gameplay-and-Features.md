@@ -66,7 +66,7 @@ Happiness is an abstract value designed to gauge how happy the population of a g
 Happiness impacts a wide range of systems within SimCoast. So far, its most relevant application is its use in the calculation of move-in/out chances for the population of a given tile. 
 
 # Demand
-Demand is a value that represents the 'desire' for a given type of zoning. In SimCoast, we have two types of demand: Residential and Commercial.
+Demand is a value that represents the 'desire' for a given type of zoning. In SimCoast, we have two types of demand: Residential and Commercial. Demand is displayed on the top of the screen along with the tax rate, population, and total wealth of the city. 
 ## Residential Demand
 Residential Demand represents the need for more housing in our city. If more citizens are leaving than moving into the city, the residential demand will be zero, since there is no need to build more housing. 
 
