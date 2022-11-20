@@ -66,3 +66,4 @@ Happiness is an abstract value designed to gauge how happy the population of a g
 Happiness impacts a wide range of systems within SimCoast. So far, its most relevant application is its use in the calculation of move-in/out chances for the population of a given tile. 
 
 # Demand
+Demand is a value that represents the 'desire' for a given type of zoning. In SimCoast, we have two types of demand: Residential and Commercial.
