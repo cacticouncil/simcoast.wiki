@@ -70,6 +70,6 @@ Demand is a value that represents the 'desire' for a given type of zoning. In Si
 ## Residential Demand
 Residential Demand represents the need for more housing in our city. If more citizens are leaving than moving into the city, the residential demand will be zero, since there is no need to build more housing. 
 
-Otherwise, demand scales with the total population. As the current population approaches the maximum population, demand increases. **NEED MORE DETAIL HERE**
+Otherwise, demand scales with the total population. As the current population approaches the maximum population, demand increases. Demand also scales with the happiness of the population. Since happiness starts out fairly low, demand will stay low as a result unless happiness is deliberately increased. This can be achieved by, for example, placing down several parks. 
 ## Commercial Demand
 Commercial demand represents the need for more commercial space in our city. Specifically, for every 48 total population (3 full residential zones), there will be one additional commercial zone demanded. It currently doesn't matter whether that zone is LIGHT_COMMERCIAL or HEAVY_COMMERCIAL, but this may be revised in the future. Because of this, commercial demand will be 0 until there are at least 48 people in the city.
