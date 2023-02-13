@@ -19,7 +19,7 @@ Generally speaking, most functions outside of the main game loop either update t
 
 ### E/R Diagram
 This E/R Diagram was created during Fall 2022. It visualizes many of the interactions between SimCoast's various systems. 
-![ER Diagram](https://github.com/daltoncravens/SimCoast/SimCoast ER Diagram.png)
+![ER Diagram](https://github.com/daltoncravens/SimCoast/blob/main/SimCoast%20ER%20Diagram.png)
 
 ## Setup Process
 The Godot engine is very lightweight and portable, so setup for this project is correspondingly simple: 
