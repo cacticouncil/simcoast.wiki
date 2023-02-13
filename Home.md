@@ -17,6 +17,10 @@ A collection of tile objects make up the game map (the city), which is represent
 
 Generally speaking, most functions outside of the main game loop either update the game state or update graphics. The _process()_ function (which, again, is known as the main game loop) makes calls to functions that handle game state or graphics updates. These functions then call individual singletons to handle the desired work. In this way, everything becomes modular.
 
+### E/R Diagram
+
+
+
 ## Setup Process
 The Godot engine is very lightweight and portable, so setup for this project is correspondingly simple: 
 1. Download the most recent Godot Engine, Mono Version with C# support.
