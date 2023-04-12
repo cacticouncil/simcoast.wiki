@@ -73,3 +73,26 @@ Residential Demand represents the need for more housing in our city. If more cit
 Otherwise, demand scales with the total population. As the current population approaches the maximum population, demand increases. Demand also scales with the happiness of the population. Since happiness starts out fairly low, demand will stay low as a result unless happiness is deliberately increased. This can be achieved by, for example, placing down several parks. 
 ## Commercial Demand
 Commercial demand represents the need for more commercial space in our city. Specifically, for every 48 total population (3 full residential zones), there will be one additional commercial zone demanded. It currently doesn't matter whether that zone is LIGHT_COMMERCIAL or HEAVY_COMMERCIAL, but this may be revised in the future. Because of this, commercial demand will be 0 until there are at least 48 people in the city.
+
+# Building Damage
+
+## Tracking Tile Damage and Status
+Building damage is tracked as a percentile value within each Tile object, from 0% to 100%. This percentage variable should not be interacted with directly, but is displayed to the user in the HUD. There is also a building status that is tracked within the data array of each tile, in the fourth index. This value can be `Tile.TileStatus.NONE`, `Tile.TileStatus.LIGHT_DAMAGE`, `Tile.TileStatus.MEDIUM_DAMAGE`, or `Tile.TileStatus.HEAVY_DAMAGE`. Tiles that do not have buildings do not have any behavior based on damage. Each of these statuses has an associated color to give the user a visual identification of the state of their city. 
+
+## Adding Damage
+Damage can be added to a tile using the `Tile.set_damage()` function. This function accepts one argument, which should be a `TileStatus`--one of the four enumerated earlier. Decide how much damage (light, medium, or heavy) a particular event has done to a tile, and set the damage accordingly. The function will take that status and use it to increase the tile damage percentage accordingly, and update the `TileStatus` accordingly. For example, if two `set_damage(Tile.TileStatus.LIGHT_DAMAGE)` calls occur on the same tile, the damage for that tile will go up to `Tile.TileStatus.MEDIUM_DAMAGE`. 
+
+If a tile's percentile damage goes over 100%, the tile will be cleared of all buildings and people, representing a total annihilation of that area of the city. 
+
+## Damaging Events
+Currently, the only way to damage a tile is by flooding it. If the tile floods, it will take damage depending on the water height of that flood. High water levels will do more damage, and lower water levels will do less damage. 
+
+There is a weather system currently in development that will damage tiles directly through natural disasters, e.g. hurricanes, but this is not yet in the main game branch. 
+
+## Repairing Damage
+The only way to repair a tile is by using the `Repair Tool` on the left side of the screen. This will instantly repair the tiles for no cost. However, this is a development-only feature, and will be replaced with a mechanic that costs resources in the production game. 
+
+## Effects of Damage
+The primary effect of tile damage is that it causes population to move out of a tile. New people will also not move into a damaged tile, so the only way to increase population if all tiles are damaged is to repair them as discussed above.
+
+Tile damage also reduces a tile's value and a tile's happiness metric, which in turn impacts demand. Having a lot of damaged tiles will be--and is meant to be--detrimental to the player, incentivizing them to repair those tiles and to protect them from damage at the outset.
