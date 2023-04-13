@@ -23,10 +23,10 @@ This E/R Diagram was created during Fall 2022. It visualizes many of the interac
 
 ## Setup Process
 The Godot engine is very lightweight and portable, so setup for this project is correspondingly simple: 
-1. Download the most recent Godot Engine, Mono Version with C# support.
-    * [Windows Version](https://godotengine.org/download/windows)
-    * [Linux Version](https://godotengine.org/download/linux)
-    * [MacOS Version](https://godotengine.org/download/osx)
+1. Download the Godot Engine, Mono Version with C# support, LTS version 3.5.2.
+    * [Windows Version](https://godotengine.org/download/3.x/windows/)
+    * [Linux Version](https://godotengine.org/download/3.x/linux/)
+    * [MacOS Version](https://godotengine.org/download/3.x/macos/)
 2. Extract the downloaded zip file to your desired install location.
 3. Clone the SimCoast repository to your desired repository location, not necessarily the same as your Godot install location. 
 4. Install the most recent .NET SDK from [here](https://dotnet.microsoft.com/en-us/download).
