@@ -42,7 +42,7 @@ The Godot engine is very lightweight and portable, so setup for this project is 
 ![image](https://user-images.githubusercontent.com/62034641/193499034-2a0af43a-c75d-4d52-aa3f-6d46a03c1444.png)
 
 ### Troubleshooting
-If you are encountering an issue, try uninstalling and reinstalling Godot--making _sure_ to use the latest version. When writing this setup documentation I encountered an issue with Godot 3.3 Mono that was resolved upon upgrading to Godot 3.5 Mono.
+If you are encountering an issue, try uninstalling and reinstalling Godot--making _sure_ to use the right version. When writing this setup documentation I encountered an issue with Godot 3.3 Mono that was resolved upon upgrading to Godot 3.5 Mono.
 
 If you are experiencing an issue where the project downloads and links with Godot but fails to build, it could be due to a lack of the correct build tools on your system. Install Mono from [here](https://www.mono-project.com/download/stable/). The Visual Studio version should be fine for your operating system. Try to build again, this should fix it. If that doesn't work, you can go into `Editor -> Editor Settings -> Mono -> Builds -> Build Tool` and change it from  "MSBuild (Mono)" to "dotnet CLI". This may also fix the issue. 
 
