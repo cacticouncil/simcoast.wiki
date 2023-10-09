@@ -96,3 +96,51 @@ The only way to repair a tile is by using the `Repair Tool` on the left side of 
 The primary effect of tile damage is that it causes population to move out of a tile. New people will also not move into a damaged tile, so the only way to increase population if all tiles are damaged is to repair them as discussed above.
 
 Tile damage also reduces a tile's value and a tile's happiness metric, which in turn impacts demand. Having a lot of damaged tiles will be--and is meant to be--detrimental to the player, incentivizing them to repair those tiles and to protect them from damage at the outset.
+
+# Event System 
+Our implementation of an event system is the observer system. Observers are part of the code that does some action when a certain notification is thrown. 
+
+## Observer.gd 
+Observer.gd is a virtual class that has only one function “onNotify” which is called whenever we are notified when an event occurs. Should check the event type to see if it’s what we’re looking for. More on this in Event.gd and SfxObserver.gd. 
+
+## Announcer.gd 
+Announcer.gd stores a list of all the observers. This list can be modified using addObserver or removeObserver. This class is used to notify the observers that an event has occurred. For example, if we want to tell the observers that a building has been built, you navigate to the part in the code where the building is built, add a line like Announcer.notify([event that building is built]) and then announcer goes through its list of observers and call their onNotify() functions. Announcer also keeps track of various statistics that are updated before the onNotify(). This is for systems that may care about having 5 buildings built since that’s not tracked elsewhere. 
+
+## Event.gd 
+We notify that an event has occurred using Announcer.notify(event) and event.gd is the event that is passed as an argument. It contains an eventName, eventDescription, eventValue. The way I’ve used this is to make the if statements in observers flow more naturally. So, for building a residential area, the name is “Added Tile”, the description is “Added Residential Area” and the value is the number of buildings built. 
+
+## SfxObserver.gd 
+SFXObserver is a great example of an observer that does something every time an action occurs. Whenever it is notified, it checks if it’s the right event and then plays its sound effect if so. 
+
+## Goal.gd 
+Some observers care about checking milestones, rather than each time an event occurs so I made Goal.gd to clean up how those execute. Goal.gd represents some goal that the user will try to achieve. The stats that announcer holds is contained in a dictionary that is passed to each observer. Goal contains: 
+* varToCheck: The string name of the variable it’s watching. 
+* greaterThan: A Boolean of whether we want greater than or less than (true means greater) 
+* constGoal: The goal integer we check against 
+* achievementName, achievementDescription 
+* achievementType: This is for the type of achievement popup. 
+TODO: icon: the picture icon associated with this achievement. 
+The goal class has a function isComplete() that takes in the stats, and checks if the variable it keeps track of has exceeded or is below the expected amount. 
+
+## AchievementObserver.gd 
+A simple goal-based observer. Has a function createAchievements() that creates some example achievements (these achievements are instances of goals). On notify, we check if each achievement isComplete() and if it is we use the unlock() function to handle any behavior of an achievement being complete. Like giving an award or displaying a popup. 
+
+## MissionObserver.gd 
+MissionObserver.gd is a slightly more complex AchievementObserver. Rather than unlocking achievements in any order, you must complete a set of missions to move onto the next set. Achievements stored their goals in a list, whereas MissionObserver stores its goals in a list of lists. Each list represents one group of goals. Once a single goal is complete, it is removed from its list and once all the goals are removed in a set, we removed that list from the list, so that the first list in the 2d array is our current missions. I could see this either being contained in another class and storing completed missions later down the line. Acts like AchievementObserver besides that, iterates over the first list, check isComplete() and unlock() if so. We do need a check after this to see if we are done with our current set of missions. 
+
+## Creating your own observer 
+No matter what your observer does, first make sure you extend the virtual class at the beginning of your code. Just add ‘extends "res://scripts/Observers/Observer.gd"’ to the very top of your code. Once you have done that, there are one of two observer types that you could implement: event-based observers that trigger every time an event occurs, like SfxObserver, or goal-based observers that check if you’ve completed a goal, like AchievementObserver. 
+
+Event-based observers: 
+* In your onNotify(), add checks to see if event is the kind of event that you want to check for. 
+* Add your code inside the if statement. 
+* Add an Announcer.notify(event) to the part in the code that handles this event if it does not already exist. 
+
+Goal-based observers: 
+* Add whatever stats you need to keep track of in announcer.gd. 
+* Make sure to add it to updateStats() as well 
+* Create a way of storing your goals and a function to initialize your goals. 
+* In your onNotify, check over each goal to see if it’s complete. 
+* If it is, unlock that goal, do any actions once that goal is complete and then remove it from the watched goals. 
+* If you care to keep track of the goal after the fact, you should store the goal here too. 
+Once your observer is complete, add it to the list of observers in start_map.gd. There is a function there called initObservers() that handles adding the observers to the announcer and creating any necessary goals. 
