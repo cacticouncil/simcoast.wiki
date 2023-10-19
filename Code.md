@@ -16,7 +16,7 @@ Upon clicking the options button, the user can edit the volume or choose to full
 # Data Structures and Objects
 
 ## Tile
-Tiles represent each individual square on the SimCoast map. Tiles have a large number of member variables to keep track of their status (such as zoning, buildings, power, height, water, etc…). The following are the current member variables:
+Tiles represent each individual square on the SimCoast map. Tiles have a large number of member variables to keep track of their status (such as zoning, buildings, utilities, height, water, etc…). The following are the current member variables:
 * _i_ and _j_ - position of the tile on the map. (0,0) is the top-most tile on the map. _i_ increases towards the right side of the map, whereas _j_ increases towards the left.
 * _baseHeight_ - the land height of the tile
 * _waterHeight_ - the height of the water on the tile
@@ -35,7 +35,7 @@ Tiles represent each individual square on the SimCoast map. Tiles have a large n
         * _2_ - damaged
         * _3_ - severe damage
         * _4_ - abandoned
-* _powered_ - boolean value that indicates whether the tile is powered
+* _utilities_ - boolean value that indicates whether the tile has utilities
 
 Tile objects also have a large number of member functions. These functions are self-explanatory as they are “getters” and “setters” and thus need no explanation.
 
