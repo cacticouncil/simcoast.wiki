@@ -16,7 +16,7 @@ The Economy AI focuses on calculating the value of the _desirability_ member var
 `economy_ai.tscn` is the behavior tree itself. It checks if the blackboard’s queue is empty before iterating through different sequences that each calculates a value or determines a boolean. The action leaf nodes are grouped together by theme, indicated by the sequence name. All values/booleans that are calculated in each leaf node are stored within the Tile object itself. The following lists the purpose of each leaf node:
 * _Presence of Water_: Checks if the zoned tile is near an ocean tile. Ocean tiles that are touching the tile of focus in one of the four cardinal directions is considered a ‘close’ water tile. Ocean tiles that are not directly touching the tile of focus but are still within the circular radius of said tile are considered ‘far’ water tiles. A zoned tile can have a ‘close’ water tile, a ‘far’ water tile, or both. This is indicated in `Tile.gd` as two boolean variables with which _Presence of Water_ manipulates.
 * _Tile Base Type_: Checks what type of Tile base the zone was built upon. A zoned tile can either be built on dirt, rock, or sand. These three types correspond to three boolean variables within `Tile.gd` with which _Tile_ base Type manipulates.
-* _Zone Connections_: Checks how many of each zone type is near the tile of interest, up to a cap of 3 per zone type. This leaf node checks using a circular radius on the tile of interest and counts how many residential, commercial, and industrial (powerplant) zones neighbor said tile. The number of each neighboring zone type is stored in `Tile.gd`.
+* _Zone Connections_: Checks how many of each zone type is near the tile of interest, up to a cap of 3 per zone type. This leaf node checks using a circular radius on the tile of interest and counts how many residential, commercial, and industrial (utilities plant) zones neighbor said tile. The number of each neighboring zone type is stored in `Tile.gd`.
 * _Number of Zones_: Checks how many zones and people inhabit the game map, up to a cap of 30 and 100, respectively. These values are stored in `Tile.gd`.
 * _Tile Damage_: Checks how damaged the tile of interest is, which can be caused by events such as flooding. Low tile ‘health’ values correspond to high values for tile damage in the economy AI. This value is stored in `Tile.gd`.
 * _Succeeder_: A filler leaf node. At the time of writing this documentation, only one functional leaf node was added to the Land Use sequence. The behavior tree library throws an exception if a sequence node has less than 2 child nodes.
@@ -39,11 +39,11 @@ Tiles can be zoned/marked with a certain type of zone, which decide what buildin
     * _Heavy Commercial_: Department stores and malls containing a variety of stores providing entertainment and goods
 
 # Roads
-Roads are essential tiles that provide both residential and commercial zones with electricity from power plants. The transfer of power to zones only works if roads are adjacent tiles to the zoned tile.
+Roads are essential tiles that provide both residential and commercial zones with water/electricity from utilities plants. The transfer of utilities to zones only works if roads are adjacent tiles to the zoned tile.
 
 # Service Buildings
 Service buildings are tiles that provide an essential service to the city and its residents.
-* _Power Plants_: generate electricity, which can be transferred to residents by Road tiles.
+* _Utilities Plants_: generate electricity and water, which can be transferred to residents by Road tiles.
 
 # Decorative Tiles
 Decorative tiles are cosmetic tiles that the player can use to provide more aesthetic to their city.
