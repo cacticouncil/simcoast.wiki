@@ -100,11 +100,14 @@ Tile damage also reduces a tile's value and a tile's happiness metric, which in 
 # Event System 
 Our implementation of an event system is the observer system. Observers are part of the code that does some action when a certain notification is thrown. 
 
+## Stats.gd 
+A class for keeping track of statistics relative to the observers. Currently stores: Number of powered and unpowered residential and commercial Areas, number of power plants, number of parks, money, profit and total population. It is updated at the beginning of notify in announcer, so it is up to date for all observers. 
+
 ## Observer.gd 
 Observer.gd is a virtual class that has only one function “onNotify” which is called whenever we are notified when an event occurs. Should check the event type to see if it’s what we’re looking for. More on this in Event.gd and SfxObserver.gd. 
 
 ## Announcer.gd 
-Announcer.gd stores a list of all the observers. This list can be modified using addObserver or removeObserver. This class is used to notify the observers that an event has occurred. For example, if we want to tell the observers that a building has been built, you navigate to the part in the code where the building is built, add a line like Announcer.notify([event that building is built]) and then announcer goes through its list of observers and call their onNotify() functions. Announcer also keeps track of various statistics that are updated before the onNotify(). This is for systems that may care about having 5 buildings built since that’s not tracked elsewhere. 
+Announcer.gd stores a list of all the observers. This list can be modified using addObserver or removeObserver. This class is used to notify the observers that an event has occurred. For example, if we want to tell the observers that a building has been built, you navigate to the part in the code where the building is built, add a line like Announcer.notify([event that building is built]) and then announcer goes through its list of observers and call their onNotify() functions. Announcer.gd calls Stats.gd to keep track of the statistics and then it’s stored observers access Stats.gd directly using getStat().
 
 ## Event.gd 
 We notify that an event has occurred using Announcer.notify(event) and event.gd is the event that is passed as an argument. It contains an eventName, eventDescription, eventValue. The way I’ve used this is to make the if statements in observers flow more naturally. So, for building a residential area, the name is “Added Tile”, the description is “Added Residential Area” and the value is the number of buildings built. 
@@ -119,7 +122,6 @@ Some observers care about checking milestones, rather than each time an event oc
 * constGoal: The goal integer we check against 
 * achievementName, achievementDescription 
 * achievementType: This is for the type of achievement popup. 
-TODO: icon: the picture icon associated with this achievement. 
 The goal class has a function isComplete() that takes in the stats, and checks if the variable it keeps track of has exceeded or is below the expected amount. 
 
 ## AchievementObserver.gd 
