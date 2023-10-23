@@ -1,5 +1,5 @@
 # NPC System 
-The NPC system is used to store and modify all the information on the NPCs within the game. It also connects to other systems in the game in order to become interactive.\ 
+The NPC system is used to store and modify all the information on the NPCs within the game. It also connects to other systems in the game in order to become interactive. 
 
 ## NPC.gd 
 This is a class for the NPC object. It has an ID, name, type, two file paths to its respective dialogue JSON files, and a dialogueSystem object. This information is stored for each NPC. 
