@@ -1,4 +1,4 @@
-#NPC System 
+# NPC System 
 The NPC system is used to store and modify all the information on the NPCs within the game. It also connects to other systems in the game in order to become interactive.\ 
 
 ## NPC.gd 
