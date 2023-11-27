@@ -1,5 +1,5 @@
 # Home
-[Overview](https://github.com/cacticouncil/simcoast/wiki#overview)
+[Overview](https://github.com/cacticouncil/simcoast/wiki#overview)\
 [Setup Process](https://github.com/cacticouncil/simcoast/wiki#setup-process)
 # Team Development
 [Trello Board](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#trello-board)
