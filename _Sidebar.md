@@ -3,12 +3,21 @@
 [Setup Process](https://github.com/cacticouncil/simcoast/wiki#setup-process)
 # Team Development
 [Trello Board](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#trello-board)
-* [Backlog](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#backlog)
-* [In Progress](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#in-progress)
-* [In Review](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#in-review)
-* [Completed](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#completed)
-# Gameplay & Basic Functionality
-
+# Code Basics & Gameplay
+[Title Screen](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#title-screen)\
+[Data Structures and Objects](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#data-structures-and-objects)\
+[Building Blocks](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#building-blocks)\
+[Gameplay Flow](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#gameplay-flow)
+# HUD and User Interactions
+[Achievement Menu](https://github.com/cacticouncil/simcoast/wiki/3.-HUD-and-User-Interactions#achievement-menu)
 # Features and Core Mechanics
-
+[Desirability Tree](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#desirability-tree)\
+[Happiness](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#happiness)\
+[Demand](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#demand)\
+[Building Damage](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#building-damage)\
+[Event System](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#event-system)
 # Work in Progress
+[NPC System](https://github.com/cacticouncil/simcoast/wiki/5.-Work-in-Progress#npc-system)\
+[Dialogue System](https://github.com/cacticouncil/simcoast/wiki/5.-Work-in-Progress#dialogue-system)\
+[Sensor Shop](https://github.com/cacticouncil/simcoast/wiki/5.-Work-in-Progress#sensor-shop)\
+[Save and Load](https://github.com/cacticouncil/simcoast/wiki/5.-Work-in-Progress#save-and-load)
