@@ -27,11 +27,11 @@ The Godot engine is very lightweight and portable, so setup for this project is 
     * [Windows Version](https://godotengine.org/download/3.x/windows/)
     * [Linux Version](https://godotengine.org/download/3.x/linux/)
     * [MacOS Version](https://godotengine.org/download/3.x/macos/)
-2. Extract the downloaded zip file to your desired install location.
+2. Extract the downloaded zip file to your desired install location. It should contain only two files: an exe and a command script. 
 3. Clone the SimCoast repository to your desired repository location, not necessarily the same as your Godot install location. 
-4. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
+4. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5.3-stable_mono_win64.exe`.
 5. On the Godot splash screen, click the 'Import' button.
-6. Browse to the `project.godot` file found in your now-local SimCoast repository clone.
+6. Browse to the `project.godot` file found in your now-local SimCoast repository clone--this is what allows your SimCoast repository to be far away from your Godot installation.
 7. Import the project using the `project.godot` file.
 8. At this point, Godot _should_ automatically open the project in 'Edit' mode. This will automatically import all of the required assets. If that does not happen, return to the splash screen and open SimCoast in 'Edit' mode manually so the import still happens. The game will **not** run unless this initial import is completed.
 9. Close the 'Edit' mode with `ctrl-shift-q` or by navigating to `Project > Quit to Project List`.
