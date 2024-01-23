@@ -23,28 +23,26 @@ This E/R Diagram was created during Fall 2022. It visualizes many of the interac
 
 ## Setup Process
 The Godot engine is very lightweight and portable, so setup for this project is correspondingly simple: 
-1. Download the Godot Engine, Mono Version with C# support, LTS version 3.5.2.
+1. Download the Godot Engine, LTS version 3.5.3, **without C# support**.
     * [Windows Version](https://godotengine.org/download/3.x/windows/)
     * [Linux Version](https://godotengine.org/download/3.x/linux/)
     * [MacOS Version](https://godotengine.org/download/3.x/macos/)
 2. Extract the downloaded zip file to your desired install location.
 3. Clone the SimCoast repository to your desired repository location, not necessarily the same as your Godot install location. 
-4. Install .NET SDK LTS version 6 from [here](https://dotnet.microsoft.com/en-us/download).
-    * After completion, verify by running the command `dotnet --list-sdks`.
-5. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
-6. On the Godot splash screen, click the 'Import' button.
-7. Browse to the `project.godot` file found in your now-local SimCoast repository clone.
-8. Import the project using the `project.godot` file.
-9. At this point, Godot _should_ automatically open the project in 'Edit' mode. This will automatically import all of the required assets. If that does not happen, return to the splash screen and open SimCoast in 'Edit' mode manually so the import still happens. The game will **not** run unless this initial import is completed.
-10. Close the 'Edit' mode with `ctrl-shift-q` or by navigating to `Project > Quit to Project List`.
-11. Open SimCoast in 'Run' mode to verify that all assets have been properly imported.
-12. If you see a screen that looks something like the below, then you are done!
+4. Run the Godot application. For example, on Windows with the most recent version as of now, run the file `Godot_v3.5-stable_mono_win64.exe`.
+5. On the Godot splash screen, click the 'Import' button.
+6. Browse to the `project.godot` file found in your now-local SimCoast repository clone.
+7. Import the project using the `project.godot` file.
+8. At this point, Godot _should_ automatically open the project in 'Edit' mode. This will automatically import all of the required assets. If that does not happen, return to the splash screen and open SimCoast in 'Edit' mode manually so the import still happens. The game will **not** run unless this initial import is completed.
+9. Close the 'Edit' mode with `ctrl-shift-q` or by navigating to `Project > Quit to Project List`.
+10. Open SimCoast in 'Run' mode to verify that all assets have been properly imported.
+11. If you see a screen that looks something like the below, then you are done!
 ![image](https://user-images.githubusercontent.com/62034641/193499034-2a0af43a-c75d-4d52-aa3f-6d46a03c1444.png)
 
 ### Troubleshooting
-If you are encountering an issue, try uninstalling and reinstalling Godot--making _sure_ to use the right version. When writing this setup documentation I encountered an issue with Godot 3.3 Mono that was resolved upon upgrading to Godot 3.5 Mono.
+If you are encountering an issue, try uninstalling and reinstalling Godot--making _sure_ to use the right version. When writing this setup documentation I encountered an issue with Godot 3.3 that was resolved upon upgrading to Godot 3.5. 
 
-If you are experiencing an issue where the project downloads and links with Godot but fails to build, it could be due to a lack of the correct build tools on your system. Install Mono from [here](https://www.mono-project.com/download/stable/). The Visual Studio version should be fine for your operating system. Try to build again, this should fix it. If that doesn't work, you can go into `Editor -> Editor Settings -> Mono -> Builds -> Build Tool` and change it from  "MSBuild (Mono)" to "dotnet CLI". This may also fix the issue. 
+As a reminder, we have now moved _away from Mono_, which is a build tool that would allow Godot to support C#. We used to use this version, but since SimCoast doesn't actually include any C# code we don't need Mono. This should eliminate a lot of build errors, since Godot without C# support can build on its own with no external tooling.
 
 
 
