@@ -1,6 +1,7 @@
 # Home
 [Overview](https://github.com/cacticouncil/simcoast/wiki#overview)\
 [Setup Process](https://github.com/cacticouncil/simcoast/wiki#setup-process)
+[Exporting for Distribution](https://github.com/cacticouncil/simcoast/wiki#exporting-SimCoast-for-distribution)
 # Team Development
 [Trello Board](https://github.com/cacticouncil/simcoast/wiki/1.-Team-Development#trello-board)
 # Code Basics & Gameplay
