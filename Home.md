@@ -44,6 +44,42 @@ If you are encountering an issue, try uninstalling and reinstalling Godot--makin
 
 As a reminder, we have now moved _away from Mono_, which is a build tool that would allow Godot to support C#. We used to use this version, but since SimCoast doesn't actually include any C# code we don't need Mono. This should eliminate a lot of build errors, since Godot without C# support can build on its own with no external tooling.
 
+## Exporting SimCoast for Distribution
+
+There will be times when it is desired to send SimCoast in a nicely packaged format that someone can just click to open and have the full game right there in front of them. That is the subject of this section. The steps below are for exporting to **Windows only**, and have only been verified to work with Windows 11. Instructions for other operating systems will come later. 
+1. To export in Godot, you need to have the proper export template. The editor can download these for you. Navigate to `Editor >> Manage Export Templates` to open the Export Template Manager. 
+2. Once you have that screen open, make sure the version at the top matches the expected version. In my case, it is 3.5.3.stable. 
+3. There will be a default folder selected to install the templates, this can be left alone unless you wish to change it. Your mileage may vary, so only change it if you are willing to fix any resulting errors. 
+4. The dropdown menu for "download from" gives three options: best available mirror, official GitHub releases mirror, and the TuxFamily mirror. I suggest keeping it selected to best available, but if the install fails for some reason feel free to try the specific mirrors individually.
+5. Once you have selected your mirror, click "Download and Install", and the export template should download automatically to your device. You may close the Export Template Manager.
+6. Navigate to `Project >> Export...` to open the Export Menu.
+7. Click "add" on the top and select "Windows Desktop".
+8. Check the "runnable" option.
+9. Select your desired export path where the EXE will go when the export is done.
+10. Set the "options" tab to look like mine, shown below.
+![image](https://github.com/cacticouncil/simcoast/assets/62034641/6107f635-fd10-4c4f-b7ef-a64cca2da5a9)
+11. Move to the "resources" tab and make sure "Export Mode" is set to "Export all resources in the project". You do not need any filters. 
+12. The "features" and "script" tabs should be left as the default, but just in case: make sure the "feature list" only says "64, Windows, pc, s3tc" and make sure the "GDScript Export Mode" is set to "Text". No other fields on these tabs should be populated. 
+13. Click "Export Project" along the bottom of the Export Menu.
+14. Give your EXE file a name, e.g., `simcoast.exe`.
+15. Make sure the "Export with Debug" option is unchecked. 
+16. Click the "Save" button, and you should now have an EXE that can run SimCoast all by itself! By checking "Embed PCK" earlier we specified that (almost) all of the files needed to run the game are placed within the EXE itself, so we only have to add one JSON file to make it all work. 
+17. Inside the directory containing the exe, create a directory called "saves". 
+18. Inside "saves", create a file called "default.json". This file contains the map of the game. In future we may have multiple maps so this section may need to be revised, but currently we have only one map. You may copy "default.json" from the "saves" folder inside the SimCoast repository for now.
+19. Try to run the EXE! If all went well, the game should play exactly as it does when run through the editor. If not, make sure all of your settings match these steps _exactly_ and try again.   
+
+### Troubleshooting
+
+Sometimes the mirrors for the export templates don't work for some reason. If that is the case, you may download the export templates manually and use the "Install from file" option in the Export Template Manager.
+
+The TuxFamily mirror can be found [here](https://downloads.tuxfamily.org/godotengine/), and provides a variety of files for many versions of Godot. Navigate to your preferred version (in my case, 3.5.3), and download the file that has "export templates" in the name. It should have the extension TPZ.
+
+The GitHub mirror can be found [here](https://github.com/godotengine/godot/releases/). Find your desired release and, just as above, download the TPZ file that contains the export templates for that version. 
+
+Once you have the export templates downloaded, go to the Export Template Manager (`Editor >> Manage Export Templates`) and click "Install from File". Navigate to your TPZ file in the succeeding window, then click "Open". Your export templates should now be installed!
+
+
+
 
 
 
