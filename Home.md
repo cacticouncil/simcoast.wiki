@@ -58,15 +58,14 @@ There will be times when it is desired to send SimCoast in a nicely packaged for
 9. Select your desired export path where the EXE will go when the export is done.
 10. Set the "options" tab to look like mine, shown below.
 ![image](https://github.com/cacticouncil/simcoast/assets/62034641/6107f635-fd10-4c4f-b7ef-a64cca2da5a9)
-11. Move to the "resources" tab and make sure "Export Mode" is set to "Export all resources in the project". You do not need any filters. 
-12. The "features" and "script" tabs should be left as the default, but just in case: make sure the "feature list" only says "64, Windows, pc, s3tc" and make sure the "GDScript Export Mode" is set to "Text". No other fields on these tabs should be populated. 
-13. Click "Export Project" along the bottom of the Export Menu.
-14. Give your EXE file a name, e.g., `simcoast.exe`.
-15. Make sure the "Export with Debug" option is unchecked. 
-16. Click the "Save" button, and you should now have an EXE that can run SimCoast all by itself! By checking "Embed PCK" earlier we specified that (almost) all of the files needed to run the game are placed within the EXE itself, so we only have to add one JSON file to make it all work. 
-17. Inside the directory containing the exe, create a directory called "saves". 
-18. Inside "saves", create a file called "default.json". This file contains the map of the game. In future we may have multiple maps so this section may need to be revised, but currently we have only one map. You may copy "default.json" from the "saves" folder inside the SimCoast repository for now.
-19. Try to run the EXE! If all went well, the game should play exactly as it does when run through the editor. If not, make sure all of your settings match these steps _exactly_ and try again.   
+11. Move to the "resources" tab and make sure "Export Mode" is set to "Export all resources in the project".
+12. Add a filter for non-resource files to export `*.json` files.
+13. The "features" and "script" tabs should be left as the default, but just in case: make sure the "feature list" only says "64, Windows, pc, s3tc" and make sure the "GDScript Export Mode" is set to "Text". No other fields on these tabs should be populated. 
+14. Click "Export Project" along the bottom of the Export Menu.
+15. Give your EXE file a name, e.g., `simcoast.exe`.
+16. Make sure the "Export with Debug" option is **unchecked**. 
+17. Click the "Save" button, and you should now have an EXE that can run SimCoast all by itself! By checking "Embed PCK" earlier we specified that all of the files needed to make the game work are embedded within the EXE.
+18. Try to run the EXE! If all went well, the game should play exactly as it does when run through the editor. If not, make sure all of your settings match these steps _exactly_ and try again.   
 
 ### Troubleshooting
 
