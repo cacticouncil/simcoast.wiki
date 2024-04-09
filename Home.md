@@ -47,6 +47,9 @@ As a reminder, we have now moved _away from Mono_, which is a build tool that wo
 ## Exporting SimCoast for Distribution
 
 There will be times when it is desired to send SimCoast in a nicely packaged format that someone can just click to open and have the full game right there in front of them. That is the subject of this section. The steps below are for exporting to **Windows only**, and have only been verified to work with Windows 11. Instructions for other operating systems will come later. 
+
+**Note:** _Before exporting, make sure to clean out any saved data from your game, as the export will also take any saves you have created and export those as well, which is not ideal. The user-created saves can be found here: `%AppData%\Roaming\Godot\app_userdata\SimCoast\saves`. The game-created continue file can be found here: `%AppData%\Roaming\Godot\app_userdata\SimCoast\data`. Please delete all files in both of these locations prior to export._
+
 1. To export in Godot, you need to have the proper export template. The editor can download these for you. Navigate to `Editor >> Manage Export Templates` to open the Export Template Manager. 
 2. Once you have that screen open, make sure the version at the top matches the expected version. In my case, it is 3.5.3.stable. 
 3. There will be a default folder selected to install the templates, this can be left alone unless you wish to change it. Your mileage may vary, so only change it if you are willing to fix any resulting errors. 
