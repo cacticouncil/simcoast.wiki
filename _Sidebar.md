@@ -7,6 +7,7 @@
 # Code Basics & Gameplay
 [Title Screen](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#title-screen)\
 [Data Structures and Objects](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#data-structures-and-objects)\
+[Assets](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#assets)\
 [Building Blocks](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#building-blocks)\
 [Gameplay Flow](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#gameplay-flow)
 # HUD and User Interactions
