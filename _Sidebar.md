@@ -12,7 +12,8 @@
 [Gameplay Flow](https://github.com/cacticouncil/simcoast/wiki/2.-Code-Basics-&-Gameplay#gameplay-flow)
 # HUD and User Interactions
 [HUD](https://github.com/cacticouncil/simcoast/wiki/3.-HUD-and-User-Interactions#hud)\
-[Achievement Menu](https://github.com/cacticouncil/simcoast/wiki/3.-HUD-and-User-Interactions#achievement-menu)
+[Achievement Menu](https://github.com/cacticouncil/simcoast/wiki/3.-HUD-and-User-Interactions#achievement-menu)\
+[Office](https://github.com/cacticouncil/simcoast/wiki/3.-HUD-and-User-Interactions#office)
 # Features and Core Mechanics
 [Desirability Tree](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#desirability-tree)\
 [Happiness](https://github.com/cacticouncil/simcoast/wiki/4.-Features-and-Core-Mechanics#happiness)\
